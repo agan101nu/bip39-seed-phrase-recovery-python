@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phrase-recover-lab"
+version = "3.4.1"
+description = "Offline BIP39 missing-word recovery and checksum validation toolkit"
+requires-python = ">=3.11"
+
+[project.scripts]
+"phrase-recover" = "bip39_recover.cli:main"

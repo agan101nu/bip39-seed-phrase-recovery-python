@@ -10,3 +10,6 @@ class Bip39RecoverTests(unittest.TestCase):
         for length in core.ALLOWED_LENGTHS:
             size = (length * 11 * 32 // 33) // 8
             entropy = bytes((index * 19 + 3) % 256 for index in range(size))
+            phrase = core.entropy_to_mnemonic(entropy)
+            self.assertEqual(len(phrase.split()), length)
+            self.assertEqual(core.mnemonic_to_entropy(phrase), entropy)

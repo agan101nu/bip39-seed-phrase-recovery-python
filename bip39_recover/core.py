@@ -7,3 +7,7 @@ from pathlib import Path
 WORDLIST_SIZE = 2048
 ALLOWED_LENGTHS = (12, 15, 18, 21, 24)
 MISSING_MARKERS = ("?", "??", "_", "__")
+PREVIEW_LIMIT = 256
+
+
+def lab_wordlist():

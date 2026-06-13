@@ -13,3 +13,6 @@ class Bip39RecoverTests(unittest.TestCase):
             phrase = core.entropy_to_mnemonic(entropy)
             self.assertEqual(len(phrase.split()), length)
             self.assertEqual(core.mnemonic_to_entropy(phrase), entropy)
+
+    def test_checksum_detects_invalid_phrase(self):
+        phrase = core.entropy_to_mnemonic(bytes(16))

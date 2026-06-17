@@ -20,3 +20,6 @@ class Bip39RecoverTests(unittest.TestCase):
         tokens[-1] = core.lab_wordlist()[9] if tokens[-1] != core.lab_wordlist()[9] else core.lab_wordlist()[10]
         result = core.validate_phrase(" ".join(tokens))
         self.assertFalse(result["checksum_valid"])
+        with self.assertRaises(ValueError):
+            core.mnemonic_to_entropy(" ".join(tokens))
+

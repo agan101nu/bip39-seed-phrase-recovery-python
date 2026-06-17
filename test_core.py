@@ -16,3 +16,7 @@ class Bip39RecoverTests(unittest.TestCase):
 
     def test_checksum_detects_invalid_phrase(self):
         phrase = core.entropy_to_mnemonic(bytes(16))
+        tokens = phrase.split()
+        tokens[-1] = core.lab_wordlist()[9] if tokens[-1] != core.lab_wordlist()[9] else core.lab_wordlist()[10]
+        result = core.validate_phrase(" ".join(tokens))
+        self.assertFalse(result["checksum_valid"])

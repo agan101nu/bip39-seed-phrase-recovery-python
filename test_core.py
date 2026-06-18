@@ -23,3 +23,6 @@ class Bip39RecoverTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.mnemonic_to_entropy(" ".join(tokens))
 
+    def test_single_missing_word_recovery(self):
+        phrase = core.entropy_to_mnemonic(bytes(range(16)))
+        tokens = phrase.split()

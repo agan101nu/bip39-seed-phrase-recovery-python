@@ -26,3 +26,6 @@ class Bip39RecoverTests(unittest.TestCase):
     def test_single_missing_word_recovery(self):
         phrase = core.entropy_to_mnemonic(bytes(range(16)))
         tokens = phrase.split()
+        original = tokens[5]
+        tokens[5] = "?"
+        matches = core.recover_missing(" ".join(tokens), max_solutions=core.PREVIEW_LIMIT)

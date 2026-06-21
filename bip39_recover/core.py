@@ -11,3 +11,6 @@ PREVIEW_LIMIT = 256
 
 
 def lab_wordlist():
+    return tuple("word%04d" % index for index in range(WORDLIST_SIZE))
+
+

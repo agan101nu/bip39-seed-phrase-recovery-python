@@ -17,3 +17,6 @@ def lab_wordlist():
 def load_wordlist(path=None):
     if path is None:
         return lab_wordlist()
+    tokens = [
+        line.strip().lower()
+        for line in Path(path).read_text(encoding="utf8").splitlines()

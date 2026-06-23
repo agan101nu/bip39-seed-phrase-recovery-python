@@ -14,3 +14,6 @@ def lab_wordlist():
     return tuple("word%04d" % index for index in range(WORDLIST_SIZE))
 
 
+def load_wordlist(path=None):
+    if path is None:
+        return lab_wordlist()

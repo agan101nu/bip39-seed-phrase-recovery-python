@@ -29,3 +29,6 @@ class Bip39RecoverTests(unittest.TestCase):
         original = tokens[5]
         tokens[5] = "?"
         matches = core.recover_missing(" ".join(tokens), max_solutions=core.PREVIEW_LIMIT)
+        self.assertIn(phrase, matches)
+        self.assertTrue(any(match.split()[5] == original for match in matches))
+        self.assertTrue(all(core.validate_phrase(match)["checksum_valid"] for match in matches))

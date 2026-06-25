@@ -32,3 +32,6 @@ class Bip39RecoverTests(unittest.TestCase):
         self.assertIn(phrase, matches)
         self.assertTrue(any(match.split()[5] == original for match in matches))
         self.assertTrue(all(core.validate_phrase(match)["checksum_valid"] for match in matches))
+
+    def test_two_missing_words_returns_valid_candidates(self):
+        phrase = core.entropy_to_mnemonic(bytes(range(16)))

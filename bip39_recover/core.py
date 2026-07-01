@@ -20,3 +20,6 @@ def load_wordlist(path=None):
     tokens = [
         line.strip().lower()
         for line in Path(path).read_text(encoding="utf8").splitlines()
+        if line.strip()
+    ]
+    if len(tokens) != WORDLIST_SIZE:

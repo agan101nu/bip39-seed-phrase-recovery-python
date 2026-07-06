@@ -7,3 +7,6 @@ from pathlib import Path
 
 from . import __version__, core
 
+
+def build_parser():
+    parser = argparse.ArgumentParser(

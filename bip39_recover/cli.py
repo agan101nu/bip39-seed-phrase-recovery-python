@@ -4,3 +4,6 @@ import argparse
 import json
 import sys
 from pathlib import Path
+
+from . import __version__, core
+

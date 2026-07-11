@@ -35,3 +35,6 @@ class Bip39RecoverTests(unittest.TestCase):
 
     def test_two_missing_words_returns_valid_candidates(self):
         phrase = core.entropy_to_mnemonic(bytes(range(16)))
+        tokens = phrase.split()
+        tokens[3] = "?"
+        tokens[9] = "?"

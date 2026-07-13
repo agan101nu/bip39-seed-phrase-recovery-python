@@ -23,3 +23,6 @@ def load_wordlist(path=None):
         if line.strip()
     ]
     if len(tokens) != WORDLIST_SIZE:
+        raise ValueError("wordlist must contain exactly 2048 words")
+    if len(set(tokens)) != WORDLIST_SIZE:
+        raise ValueError("wordlist entries must be unique")

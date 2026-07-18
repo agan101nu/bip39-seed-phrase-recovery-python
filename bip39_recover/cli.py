@@ -13,3 +13,6 @@ def build_parser():
         prog="phrase-recover",
         description="Offline BIP39 missing-word recovery, checksum validation and seed fingerprint tool.",
     )
+    parser.add_argument("--version", action="version", version="phrase-recover " + __version__)
+    parser.add_argument(
+        "--mode", choices=("validate", "recover", "seed", "inspect"), default="validate",

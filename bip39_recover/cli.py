@@ -16,3 +16,7 @@ def build_parser():
     parser.add_argument("--version", action="version", version="phrase-recover " + __version__)
     parser.add_argument(
         "--mode", choices=("validate", "recover", "seed", "inspect"), default="validate",
+        help="Operation mode, default validate",
+    )
+    parser.add_argument(
+        "--phrase", default=None,

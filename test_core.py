@@ -41,3 +41,6 @@ class Bip39RecoverTests(unittest.TestCase):
         matches = core.recover_missing(" ".join(tokens), max_solutions=8)
         self.assertGreater(len(matches), 0)
         self.assertTrue(all(core.validate_phrase(match)["checksum_valid"] for match in matches))
+        self.assertTrue(all(match.split()[3] != "?" and match.split()[9] != "?" for match in matches))
+
+    def test_seed_derivation_and_inspection(self):

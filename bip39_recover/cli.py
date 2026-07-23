@@ -20,3 +20,6 @@ def build_parser():
     )
     parser.add_argument(
         "--phrase", default=None,
+        help="Space-separated mnemonic words with ? marking missing positions",
+    )
+    parser.add_argument(

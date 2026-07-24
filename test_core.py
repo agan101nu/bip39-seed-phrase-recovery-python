@@ -44,3 +44,6 @@ class Bip39RecoverTests(unittest.TestCase):
         self.assertTrue(all(match.split()[3] != "?" and match.split()[9] != "?" for match in matches))
 
     def test_seed_derivation_and_inspection(self):
+        phrase = core.entropy_to_mnemonic(bytes(range(16)))
+        seed = core.derive_seed(phrase)
+        self.assertEqual(len(seed), 64)

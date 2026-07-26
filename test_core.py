@@ -47,3 +47,6 @@ class Bip39RecoverTests(unittest.TestCase):
         phrase = core.entropy_to_mnemonic(bytes(range(16)))
         seed = core.derive_seed(phrase)
         self.assertEqual(len(seed), 64)
+        self.assertEqual(seed, core.derive_seed(phrase))
+        self.assertNotEqual(seed, core.derive_seed(phrase, "alt"))
+        details = core.inspect_phrase(phrase)

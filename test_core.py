@@ -50,3 +50,6 @@ class Bip39RecoverTests(unittest.TestCase):
         self.assertEqual(seed, core.derive_seed(phrase))
         self.assertNotEqual(seed, core.derive_seed(phrase, "alt"))
         details = core.inspect_phrase(phrase)
+        self.assertEqual(details["missing_positions"], [])
+        self.assertEqual(details["known_words"], 12)
+        self.assertTrue(details["validation"]["checksum_valid"])

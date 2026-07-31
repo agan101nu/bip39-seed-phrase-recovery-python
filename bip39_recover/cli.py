@@ -26,3 +26,6 @@ def build_parser():
         "--wordlist", default=None,
         help="Optional path to a local 2048-line wordlist file",
     )
+    parser.add_argument(
+        "--missing-count", dest="missing_count", type=int, choices=(1, 2), default=1,
+        help="Expected number of missing placeholders in recover mode, default 1",

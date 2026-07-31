@@ -23,3 +23,6 @@ def build_parser():
         help="Space-separated mnemonic words with ? marking missing positions",
     )
     parser.add_argument(
+        "--wordlist", default=None,
+        help="Optional path to a local 2048-line wordlist file",
+    )

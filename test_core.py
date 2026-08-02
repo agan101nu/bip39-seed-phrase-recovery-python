@@ -57,3 +57,6 @@ class Bip39RecoverTests(unittest.TestCase):
     def test_custom_wordlist_loading(self):
         custom = tuple("term%04d" % index for index in range(core.WORDLIST_SIZE))
         with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "words.txt"
+            path.write_text("\n".join(custom) + "\n", encoding="utf8")
+            loaded = core.load_wordlist(path)

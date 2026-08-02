@@ -29,3 +29,6 @@ def build_parser():
     parser.add_argument(
         "--missing-count", dest="missing_count", type=int, choices=(1, 2), default=1,
         help="Expected number of missing placeholders in recover mode, default 1",
+    )
+    parser.add_argument(
+        "--passphrase", default="",

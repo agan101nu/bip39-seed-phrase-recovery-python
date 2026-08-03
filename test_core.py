@@ -60,3 +60,6 @@ class Bip39RecoverTests(unittest.TestCase):
             path = Path(tmp) / "words.txt"
             path.write_text("\n".join(custom) + "\n", encoding="utf8")
             loaded = core.load_wordlist(path)
+            self.assertEqual(loaded, custom)
+            phrase = core.entropy_to_mnemonic(bytes(16), words=loaded)
+            self.assertTrue(phrase.startswith("term"))

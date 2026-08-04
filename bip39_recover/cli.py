@@ -32,3 +32,6 @@ def build_parser():
     )
     parser.add_argument(
         "--passphrase", default="",
+        help="Optional PBKDF2 salt suffix used by seed mode",
+    )
+    parser.add_argument(

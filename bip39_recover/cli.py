@@ -35,3 +35,6 @@ def build_parser():
         help="Optional PBKDF2 salt suffix used by seed mode",
     )
     parser.add_argument(
+        "--format", choices=("text", "json"), default="text",
+        help="Report encoding, default text",
+    )

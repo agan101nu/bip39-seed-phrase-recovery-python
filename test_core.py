@@ -66,3 +66,6 @@ class Bip39RecoverTests(unittest.TestCase):
             self.assertEqual(core.mnemonic_to_entropy(phrase, words=loaded), bytes(16))
         with self.assertRaises(OSError):
             core.load_wordlist(Path(tmp) / "missing.txt")
+
+    def test_builtin_self_test(self):
+        result = core.self_test()

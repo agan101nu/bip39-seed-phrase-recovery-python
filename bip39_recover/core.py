@@ -29,3 +29,6 @@ def load_wordlist(path=None):
     return tuple(tokens)
 
 
+def _bits_from_bytes(payload):
+    return "".join(format(byte, "08b") for byte in payload)
+

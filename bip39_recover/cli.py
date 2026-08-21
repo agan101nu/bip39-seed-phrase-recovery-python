@@ -38,3 +38,6 @@ def build_parser():
         "--format", choices=("text", "json"), default="text",
         help="Report encoding, default text",
     )
+    parser.add_argument(
+        "--out", default=None,
+        help="Optional path for writing the JSON report",

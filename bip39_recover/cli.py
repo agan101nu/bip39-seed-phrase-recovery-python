@@ -41,3 +41,6 @@ def build_parser():
     parser.add_argument(
         "--out", default=None,
         help="Optional path for writing the JSON report",
+    )
+    parser.add_argument(
+        "--self-test", dest="self_test", action="store_true",

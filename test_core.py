@@ -69,3 +69,6 @@ class Bip39RecoverTests(unittest.TestCase):
 
     def test_builtin_self_test(self):
         result = core.self_test()
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["word_count"], 12)
+

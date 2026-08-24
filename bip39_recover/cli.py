@@ -44,3 +44,6 @@ def build_parser():
     )
     parser.add_argument(
         "--self-test", dest="self_test", action="store_true",
+        help="Run the built-in roundtrip and recovery checks",
+    )
+    return parser

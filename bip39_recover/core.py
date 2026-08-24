@@ -32,3 +32,7 @@ def load_wordlist(path=None):
 def _bits_from_bytes(payload):
     return "".join(format(byte, "08b") for byte in payload)
 
+
+def entropy_to_mnemonic(entropy, words=None):
+    words = words or lab_wordlist()
+    if len(words) != WORDLIST_SIZE:

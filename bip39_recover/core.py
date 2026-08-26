@@ -36,3 +36,6 @@ def _bits_from_bytes(payload):
 def entropy_to_mnemonic(entropy, words=None):
     words = words or lab_wordlist()
     if len(words) != WORDLIST_SIZE:
+        raise ValueError("wordlist must contain 2048 entries")
+    bit_length = len(entropy) * 8
+    if bit_length not in (128, 160, 192, 224, 256):

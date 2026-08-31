@@ -72,3 +72,6 @@ class Bip39RecoverTests(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertEqual(result["word_count"], 12)
 
+
+if __name__ == "__main__":
+    unittest.main()

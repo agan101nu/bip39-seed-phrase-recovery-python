@@ -47,3 +47,6 @@ def build_parser():
         help="Run the built-in roundtrip and recovery checks",
     )
     return parser
+
+
+def _print_result(payload, fmt):

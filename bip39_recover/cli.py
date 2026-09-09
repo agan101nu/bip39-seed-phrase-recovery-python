@@ -50,3 +50,6 @@ def build_parser():
 
 
 def _print_result(payload, fmt):
+    if fmt == "json":
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return

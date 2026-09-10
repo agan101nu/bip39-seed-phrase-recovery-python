@@ -39,3 +39,6 @@ def entropy_to_mnemonic(entropy, words=None):
         raise ValueError("wordlist must contain 2048 entries")
     bit_length = len(entropy) * 8
     if bit_length not in (128, 160, 192, 224, 256):
+        raise ValueError("entropy must contain 128..256 bits")
+    checksum_len = bit_length // 32
+    checksum = _bits_from_bytes(hashlib.sha256(entropy).digest())[:checksum_len]

@@ -53,3 +53,6 @@ def _print_result(payload, fmt):
     if fmt == "json":
         print(json.dumps(payload, indent=2, sort_keys=True))
         return
+    for key in ("mode", "word_count", "checksum_valid", "candidates_scanned", "matches_found", "seed_fingerprint", "recovered"):
+        if key in payload:
+            value = payload[key]

@@ -56,3 +56,7 @@ def _print_result(payload, fmt):
     for key in ("mode", "word_count", "checksum_valid", "candidates_scanned", "matches_found", "seed_fingerprint", "recovered"):
         if key in payload:
             value = payload[key]
+            if isinstance(value, bool):
+                value = "valid" if value else "invalid"
+            print("%s: %s" % (key, value))
+

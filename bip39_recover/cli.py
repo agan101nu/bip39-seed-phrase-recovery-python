@@ -60,3 +60,6 @@ def _print_result(payload, fmt):
                 value = "valid" if value else "invalid"
             print("%s: %s" % (key, value))
 
+
+def main(argv=None):
+    parser = build_parser()

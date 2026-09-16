@@ -66,3 +66,6 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.self_test:
         result = core.self_test()
+        print(json.dumps(result, sort_keys=True))
+        return 0 if result.get("ok") else 1
+    if not args.phrase:

@@ -63,3 +63,6 @@ def _print_result(payload, fmt):
 
 def main(argv=None):
     parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.self_test:
+        result = core.self_test()

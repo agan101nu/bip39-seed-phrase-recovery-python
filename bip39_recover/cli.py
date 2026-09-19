@@ -69,3 +69,6 @@ def main(argv=None):
         print(json.dumps(result, sort_keys=True))
         return 0 if result.get("ok") else 1
     if not args.phrase:
+        parser.error("--phrase is required unless --self-test is used")
+    try:
+        words = core.load_wordlist(args.wordlist)

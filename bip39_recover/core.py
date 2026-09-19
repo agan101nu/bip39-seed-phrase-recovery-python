@@ -42,3 +42,6 @@ def entropy_to_mnemonic(entropy, words=None):
         raise ValueError("entropy must contain 128..256 bits")
     checksum_len = bit_length // 32
     checksum = _bits_from_bytes(hashlib.sha256(entropy).digest())[:checksum_len]
+    stream = _bits_from_bytes(entropy) + checksum
+    indexes = [int(stream[pos:pos + 11], 2) for pos in range(0, len(stream), 11)]
+    return " ".join(words[index] for index in indexes)

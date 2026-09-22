@@ -72,3 +72,6 @@ def main(argv=None):
         parser.error("--phrase is required unless --self-test is used")
     try:
         words = core.load_wordlist(args.wordlist)
+        payload = {"mode": args.mode, "tool": "phrase-recover " + __version__}
+        if args.mode == "validate":
+            validation = core.validate_phrase(args.phrase, words=words)

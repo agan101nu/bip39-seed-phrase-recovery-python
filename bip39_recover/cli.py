@@ -75,3 +75,6 @@ def main(argv=None):
         payload = {"mode": args.mode, "tool": "phrase-recover " + __version__}
         if args.mode == "validate":
             validation = core.validate_phrase(args.phrase, words=words)
+            payload.update(validation)
+            code = 0 if validation["checksum_valid"] else 1
+        elif args.mode == "inspect":

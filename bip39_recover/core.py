@@ -48,3 +48,6 @@ def entropy_to_mnemonic(entropy, words=None):
 
 
 def _check_indices(indexes):
+    bits = "".join(format(index, "011b") for index in indexes)
+    entropy_bits = len(bits) * 32 // 33
+    entropy = int(bits[:entropy_bits], 2).to_bytes(entropy_bits // 8, "big")

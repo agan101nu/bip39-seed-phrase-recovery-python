@@ -51,3 +51,6 @@ def _check_indices(indexes):
     bits = "".join(format(index, "011b") for index in indexes)
     entropy_bits = len(bits) * 32 // 33
     entropy = int(bits[:entropy_bits], 2).to_bytes(entropy_bits // 8, "big")
+    expected = _bits_from_bytes(hashlib.sha256(entropy).digest())[:len(bits) - entropy_bits]
+    return bits[entropy_bits:] == expected, entropy
+

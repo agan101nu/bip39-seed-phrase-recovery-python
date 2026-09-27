@@ -81,3 +81,6 @@ def main(argv=None):
             payload.update(core.inspect_phrase(args.phrase, words=words))
             code = 0
         elif args.mode == "recover":
+            placeholders = sum(1 for token in args.phrase.split() if token in core.MISSING_MARKERS)
+            payload["missing_positions"] = placeholders
+            matches = core.recover_missing(

@@ -78,3 +78,6 @@ def main(argv=None):
             payload.update(validation)
             code = 0 if validation["checksum_valid"] else 1
         elif args.mode == "inspect":
+            payload.update(core.inspect_phrase(args.phrase, words=words))
+            code = 0
+        elif args.mode == "recover":

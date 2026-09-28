@@ -54,3 +54,7 @@ def _check_indices(indexes):
     expected = _bits_from_bytes(hashlib.sha256(entropy).digest())[:len(bits) - entropy_bits]
     return bits[entropy_bits:] == expected, entropy
 
+
+def mnemonic_to_entropy(phrase, words=None):
+    words = words or lab_wordlist()
+    tokens = phrase.split()

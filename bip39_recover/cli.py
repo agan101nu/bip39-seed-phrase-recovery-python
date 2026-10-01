@@ -84,3 +84,6 @@ def main(argv=None):
             placeholders = sum(1 for token in args.phrase.split() if token in core.MISSING_MARKERS)
             payload["missing_positions"] = placeholders
             matches = core.recover_missing(
+                args.phrase, words=words, max_solutions=core.PREVIEW_LIMIT
+            )
+            payload["candidates_scanned"] = core.WORDLIST_SIZE

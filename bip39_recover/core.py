@@ -61,3 +61,6 @@ def mnemonic_to_entropy(phrase, words=None):
     if len(tokens) not in ALLOWED_LENGTHS:
         raise ValueError("mnemonic length must be 12, 15, 18, 21 or 24 words")
     lookup = {word: index for index, word in enumerate(words)}
+    indexes = []
+    for token in tokens:
+        if token not in lookup:

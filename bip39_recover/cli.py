@@ -87,3 +87,6 @@ def main(argv=None):
                 args.phrase, words=words, max_solutions=core.PREVIEW_LIMIT
             )
             payload["candidates_scanned"] = core.WORDLIST_SIZE
+            payload["matches_found"] = len(matches)
+            if matches:
+                payload["recovered"] = matches[0]

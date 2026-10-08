@@ -64,3 +64,6 @@ def mnemonic_to_entropy(phrase, words=None):
     indexes = []
     for token in tokens:
         if token not in lookup:
+            raise ValueError("word not present in active wordlist: " + token)
+        indexes.append(lookup[token])
+    valid, entropy = _check_indices(indexes)

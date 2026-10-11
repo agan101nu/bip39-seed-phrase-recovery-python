@@ -97,3 +97,6 @@ def main(argv=None):
         else:
             phrase = args.phrase.replace("?", "").strip()
             entropy = core.mnemonic_to_entropy(phrase, words=words)
+            seed = core.derive_seed(phrase, args.passphrase)
+            payload["entropy_bits"] = len(entropy) * 8
+            payload["seed_fingerprint"] = core.seed_fingerprint(seed)

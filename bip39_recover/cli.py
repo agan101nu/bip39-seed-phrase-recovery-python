@@ -90,3 +90,6 @@ def main(argv=None):
             payload["matches_found"] = len(matches)
             if matches:
                 payload["recovered"] = matches[0]
+                payload["checksum_valid"] = True
+            else:
+                payload["checksum_valid"] = False

@@ -93,3 +93,7 @@ def main(argv=None):
                 payload["checksum_valid"] = True
             else:
                 payload["checksum_valid"] = False
+            code = 0 if matches else 1
+        else:
+            phrase = args.phrase.replace("?", "").strip()
+            entropy = core.mnemonic_to_entropy(phrase, words=words)

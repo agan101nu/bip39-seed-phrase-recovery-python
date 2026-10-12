@@ -100,3 +100,6 @@ def main(argv=None):
             seed = core.derive_seed(phrase, args.passphrase)
             payload["entropy_bits"] = len(entropy) * 8
             payload["seed_fingerprint"] = core.seed_fingerprint(seed)
+            payload["checksum_valid"] = True
+            code = 0
+        if args.out:

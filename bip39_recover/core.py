@@ -67,3 +67,6 @@ def mnemonic_to_entropy(phrase, words=None):
             raise ValueError("word not present in active wordlist: " + token)
         indexes.append(lookup[token])
     valid, entropy = _check_indices(indexes)
+    if not valid:
+        raise ValueError("mnemonic checksum verification failed")
+    return entropy

@@ -70,3 +70,6 @@ def mnemonic_to_entropy(phrase, words=None):
     if not valid:
         raise ValueError("mnemonic checksum verification failed")
     return entropy
+
+
+def validate_phrase(phrase, words=None):

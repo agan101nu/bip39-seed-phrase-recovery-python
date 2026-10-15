@@ -103,3 +103,6 @@ def main(argv=None):
             payload["checksum_valid"] = True
             code = 0
         if args.out:
+            target = Path(args.out)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf8")

@@ -106,3 +106,6 @@ def main(argv=None):
             target = Path(args.out)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf8")
+        _print_result(payload, args.format)
+        return code
+    except (ValueError, OSError) as exc:

@@ -109,3 +109,6 @@ def main(argv=None):
         _print_result(payload, args.format)
         return code
     except (ValueError, OSError) as exc:
+        print("error:", exc, file=sys.stderr)
+        return 1
+

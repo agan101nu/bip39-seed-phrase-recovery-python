@@ -79,3 +79,7 @@ def validate_phrase(phrase, words=None):
         "checksum_valid": False,
         "error": None,
     }
+    try:
+        entropy = mnemonic_to_entropy(phrase, words=words)
+    except ValueError as exc:
+        row["error"] = str(exc)

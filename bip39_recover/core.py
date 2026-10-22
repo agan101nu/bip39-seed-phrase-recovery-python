@@ -83,3 +83,6 @@ def validate_phrase(phrase, words=None):
         entropy = mnemonic_to_entropy(phrase, words=words)
     except ValueError as exc:
         row["error"] = str(exc)
+        return row
+    row["checksum_valid"] = True
+    row["entropy_bits"] = len(entropy) * 8

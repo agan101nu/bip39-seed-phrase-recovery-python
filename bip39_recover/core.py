@@ -76,3 +76,6 @@ def validate_phrase(phrase, words=None):
     tokens = phrase.split()
     row = {
         "word_count": len(tokens),
+        "checksum_valid": False,
+        "error": None,
+    }

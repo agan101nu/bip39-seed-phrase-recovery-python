@@ -112,3 +112,6 @@ def main(argv=None):
         print("error:", exc, file=sys.stderr)
         return 1
 
+
+if __name__ == "__main__":
+    sys.exit(main())

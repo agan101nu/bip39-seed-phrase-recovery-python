@@ -86,3 +86,6 @@ def validate_phrase(phrase, words=None):
         return row
     row["checksum_valid"] = True
     row["entropy_bits"] = len(entropy) * 8
+    return row
+
+

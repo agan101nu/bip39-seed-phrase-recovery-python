@@ -89,3 +89,6 @@ def validate_phrase(phrase, words=None):
     return row
 
 
+def inspect_phrase(phrase, words=None):
+    words = words or lab_wordlist()
+    tokens = phrase.split()

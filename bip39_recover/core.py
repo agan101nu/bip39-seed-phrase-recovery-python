@@ -95,3 +95,6 @@ def inspect_phrase(phrase, words=None):
     missing = [pos for pos, token in enumerate(tokens) if token in MISSING_MARKERS]
     lookup = {word: index for index, word in enumerate(words)}
     known = sum(1 for token in tokens if token in lookup)
+    details = {
+        "word_count": len(tokens),
+        "expected_lengths": list(ALLOWED_LENGTHS),

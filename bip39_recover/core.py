@@ -92,3 +92,6 @@ def validate_phrase(phrase, words=None):
 def inspect_phrase(phrase, words=None):
     words = words or lab_wordlist()
     tokens = phrase.split()
+    missing = [pos for pos, token in enumerate(tokens) if token in MISSING_MARKERS]
+    lookup = {word: index for index, word in enumerate(words)}
+    known = sum(1 for token in tokens if token in lookup)

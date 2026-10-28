@@ -98,3 +98,6 @@ def inspect_phrase(phrase, words=None):
     details = {
         "word_count": len(tokens),
         "expected_lengths": list(ALLOWED_LENGTHS),
+        "missing_positions": missing,
+        "known_words": known,
+        "unknown_tokens": [token for token in tokens if token not in lookup and token not in MISSING_MARKERS],

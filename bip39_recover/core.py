@@ -111,3 +111,6 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
     words = words or lab_wordlist()
     tokens = phrase.split()
     if len(tokens) not in ALLOWED_LENGTHS:
+        raise ValueError("partial mnemonic length is not supported")
+    if len(words) != WORDLIST_SIZE:
+        raise ValueError("wordlist must contain 2048 entries")

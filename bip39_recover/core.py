@@ -101,3 +101,7 @@ def inspect_phrase(phrase, words=None):
         "missing_positions": missing,
         "known_words": known,
         "unknown_tokens": [token for token in tokens if token not in lookup and token not in MISSING_MARKERS],
+    }
+    if not missing and len(tokens) in ALLOWED_LENGTHS:
+        details["validation"] = validate_phrase(phrase, words=words)
+    return details

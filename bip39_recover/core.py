@@ -114,3 +114,6 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
         raise ValueError("partial mnemonic length is not supported")
     if len(words) != WORDLIST_SIZE:
         raise ValueError("wordlist must contain 2048 entries")
+    lookup = {word: index for index, word in enumerate(words)}
+    fixed = []
+    missing_positions = []

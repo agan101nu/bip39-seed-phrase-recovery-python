@@ -105,3 +105,6 @@ def inspect_phrase(phrase, words=None):
     if not missing and len(tokens) in ALLOWED_LENGTHS:
         details["validation"] = validate_phrase(phrase, words=words)
     return details
+
+
+def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):

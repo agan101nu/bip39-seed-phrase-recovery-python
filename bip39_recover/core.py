@@ -108,3 +108,6 @@ def inspect_phrase(phrase, words=None):
 
 
 def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
+    words = words or lab_wordlist()
+    tokens = phrase.split()
+    if len(tokens) not in ALLOWED_LENGTHS:

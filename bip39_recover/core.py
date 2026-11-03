@@ -123,3 +123,6 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
             fixed.append(0)
         else:
             if token not in lookup:
+                raise ValueError("word not present in active wordlist: " + token)
+            fixed.append(lookup[token])
+    if len(missing_positions) > 2:

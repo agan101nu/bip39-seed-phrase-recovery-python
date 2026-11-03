@@ -120,3 +120,6 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
     for position, token in enumerate(tokens):
         if token in MISSING_MARKERS:
             missing_positions.append(position)
+            fixed.append(0)
+        else:
+            if token not in lookup:

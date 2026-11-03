@@ -117,3 +117,6 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
     lookup = {word: index for index, word in enumerate(words)}
     fixed = []
     missing_positions = []
+    for position, token in enumerate(tokens):
+        if token in MISSING_MARKERS:
+            missing_positions.append(position)

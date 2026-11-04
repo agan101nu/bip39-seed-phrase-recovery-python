@@ -130,3 +130,6 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
     if not missing_positions:
         valid, _ = _check_indices(fixed)
         return [phrase] if valid else []
+    if max_solutions < 1:
+        raise ValueError("max_solutions must be positive")
+    solutions = []

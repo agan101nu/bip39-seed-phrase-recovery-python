@@ -126,3 +126,7 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
                 raise ValueError("word not present in active wordlist: " + token)
             fixed.append(lookup[token])
     if len(missing_positions) > 2:
+        raise ValueError("at most two missing positions can be searched")
+    if not missing_positions:
+        valid, _ = _check_indices(fixed)
+        return [phrase] if valid else []

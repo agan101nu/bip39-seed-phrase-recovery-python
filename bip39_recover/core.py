@@ -136,3 +136,6 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
     if len(missing_positions) == 1:
         slot = missing_positions[0]
         for index in range(len(words)):
+            candidate = list(fixed)
+            candidate[slot] = index
+            valid, _ = _check_indices(candidate)

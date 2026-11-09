@@ -133,3 +133,6 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
     if max_solutions < 1:
         raise ValueError("max_solutions must be positive")
     solutions = []
+    if len(missing_positions) == 1:
+        slot = missing_positions[0]
+        for index in range(len(words)):

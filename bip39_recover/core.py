@@ -142,3 +142,6 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
             if valid:
                 rendered = list(tokens)
                 rendered[slot] = words[index]
+                solutions.append(" ".join(rendered))
+                if len(solutions) >= max_solutions:
+                    break

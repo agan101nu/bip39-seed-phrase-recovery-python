@@ -145,3 +145,6 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
                 solutions.append(" ".join(rendered))
                 if len(solutions) >= max_solutions:
                     break
+        return solutions
+    first, second = missing_positions
+    for left, right in itertools.product(range(len(words)), repeat=2):

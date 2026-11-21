@@ -152,3 +152,6 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
         candidate[first] = left
         candidate[second] = right
         valid, _ = _check_indices(candidate)
+        if valid:
+            rendered = list(tokens)
+            rendered[first] = words[left]

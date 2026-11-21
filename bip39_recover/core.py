@@ -148,3 +148,7 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
         return solutions
     first, second = missing_positions
     for left, right in itertools.product(range(len(words)), repeat=2):
+        candidate = list(fixed)
+        candidate[first] = left
+        candidate[second] = right
+        valid, _ = _check_indices(candidate)

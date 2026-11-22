@@ -158,3 +158,6 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
             rendered[second] = words[right]
             solutions.append(" ".join(rendered))
             if len(solutions) >= max_solutions:
+                break
+    return solutions
+

@@ -164,3 +164,6 @@ def recover_missing(phrase, words=None, max_solutions=PREVIEW_LIMIT):
 
 def derive_seed(phrase, pass_value=""):
     salt = ("mnemonic" + pass_value).encode("utf8")
+    return hashlib.pbkdf2_hmac("sha512", phrase.encode("utf8"), salt, 2048, 64)
+
+

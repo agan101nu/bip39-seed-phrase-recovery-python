@@ -167,3 +167,6 @@ def derive_seed(phrase, pass_value=""):
     return hashlib.pbkdf2_hmac("sha512", phrase.encode("utf8"), salt, 2048, 64)
 
 
+def seed_fingerprint(seed):
+    return hashlib.sha256(seed).hexdigest()[:16]
+

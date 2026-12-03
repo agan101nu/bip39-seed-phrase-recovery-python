@@ -170,3 +170,6 @@ def derive_seed(phrase, pass_value=""):
 def seed_fingerprint(seed):
     return hashlib.sha256(seed).hexdigest()[:16]
 
+
+def self_test():
+    entropy = bytes((index * 13 + 7) % 256 for index in range(16))

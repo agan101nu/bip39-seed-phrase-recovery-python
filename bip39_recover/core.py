@@ -173,3 +173,7 @@ def seed_fingerprint(seed):
 
 def self_test():
     entropy = bytes((index * 13 + 7) % 256 for index in range(16))
+    phrase = entropy_to_mnemonic(entropy)
+    restored = mnemonic_to_entropy(phrase)
+    if restored != entropy:
+        return {"ok": False, "stage": "roundtrip"}

@@ -177,3 +177,6 @@ def self_test():
     restored = mnemonic_to_entropy(phrase)
     if restored != entropy:
         return {"ok": False, "stage": "roundtrip"}
+    tokens = phrase.split()
+    tokens[11] = "?"
+    candidates = recover_missing(" ".join(tokens), max_solutions=PREVIEW_LIMIT)

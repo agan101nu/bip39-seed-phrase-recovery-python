@@ -180,3 +180,6 @@ def self_test():
     tokens = phrase.split()
     tokens[11] = "?"
     candidates = recover_missing(" ".join(tokens), max_solutions=PREVIEW_LIMIT)
+    if phrase not in candidates:
+        return {"ok": False, "stage": "recovery"}
+    seed = derive_seed(phrase)

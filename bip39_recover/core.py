@@ -183,3 +183,6 @@ def self_test():
     if phrase not in candidates:
         return {"ok": False, "stage": "recovery"}
     seed = derive_seed(phrase)
+    if len(seed) != 64 or seed != derive_seed(phrase):
+        return {"ok": False, "stage": "seed"}
+    return {"ok": True, "word_count": len(tokens), "candidate_count": len(candidates)}
